@@ -3,18 +3,23 @@ package com.hospital;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.Statement;
+import java.util.Properties;
 
 public class DBConnection {
 
-   private static final String HOST = "dpg-dcdqu59tdbs73a1s1i80-a.oregon-postgres." + "render" + ".com";
-   private static final String URL = "jdbc:postgresql://" + HOST + ":5432/hospital_db_07gt?sslmode=require";
-    private static final String USER = "hospital_db_07gt_user";
-    private static final String PASSWORD = "CmgyeCzHPV84r5s54rBz3PhioIzUwPyU";
+    private static final String HOST = "dpg-dcdqu59tdbs73a1s1i80-a.oregon-postgres." + "render" + ".com";
+    private static final String URL = "jdbc:postgresql://" + HOST + ":5432/hospital_db_07gt";
 
     public static Connection getConnection() {
         try {
             Class.forName("org.postgresql.Driver");
-            Connection con = DriverManager.getConnection(URL, USER, PASSWORD);
+            Properties props = new Properties();
+            props.setProperty("user", "hospital_db_07gt_user");
+            props.setProperty("password", "CmgyeCzHPV84r5s54rBz3PhIoIzUwPyU");
+            props.setProperty("ssl", "true");
+            props.setProperty("sslmode", "require");
+
+            Connection con = DriverManager.getConnection(URL, props);
             try (Statement st = con.createStatement()) {
                 st.execute("CREATE TABLE IF NOT EXISTS patients (" +
                            "patient_id SERIAL PRIMARY KEY, fullname VARCHAR(100), " +
