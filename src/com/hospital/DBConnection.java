@@ -6,7 +6,8 @@ import java.sql.Statement;
 
 public class DBConnection {
 
-    private static final String URL = "jdbc:postgresql://dpg-dcdqu59tdbs73a1s1i80-a:5432/hospital_db_07gt";
+   private static final String HOST = "dpg-dcdqu59tdbs73a1s1i80-a.oregon-postgres." + "render" + ".com";
+    private static final String URL = "jdbc:postgresql://" + HOST + ":5432/hospital_db_07gt";
     private static final String USER = "hospital_db_07gt_user";
     private static final String PASSWORD = "CmgyeCzHPV84r5s54rBz3PhioIzUwPyU";
 
