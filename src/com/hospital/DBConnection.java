@@ -17,7 +17,8 @@ public class DBConnection {
             props.setProperty("user", "hospital_db_07gt_user");
             props.setProperty("password", "CmgyeCzHPV84r5s54rBz3PhIoIzUwPyU");
             props.setProperty("ssl", "true");
-            props.setProperty("sslmode", "require");
+props.setProperty("sslmode", "require");
+props.setProperty("sslfactory", "org.postgresql.ssl.NonValidatingFactory");
 
             Connection con = DriverManager.getConnection(URL, props);
             try (Statement st = con.createStatement()) {
